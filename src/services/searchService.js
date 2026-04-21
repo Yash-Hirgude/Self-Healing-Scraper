@@ -8,10 +8,10 @@ const strategies = [googleStrategy, ddgStrategy, apiStrategy];
 
 function getOrderedStrategies() {
     return [...strategies].sort((a, b) => {
-      return getScore(b.name) - getScore(a.name);
+        return getScore(b.name) - getScore(a.name);
     });
-  }
-  
+}
+
 export async function search(query) {
     const orderedStrategies = getOrderedStrategies();
 

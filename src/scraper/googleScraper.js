@@ -21,8 +21,8 @@ export async function scrapeGoogle(query) {
     // detecting if the captcha appeared on the page.
     const content = await page.content();
     if (isCaptcha(content)) {
-        console.log("CAPTCHA detected!");
-        return { error: "CAPTCHA_DETECTED" };
+      console.log("CAPTCHA detected!");
+      return { error: "CAPTCHA_DETECTED" };
     }
 
     // await page.screenshot({ path: "debug.png", fullPage: true });

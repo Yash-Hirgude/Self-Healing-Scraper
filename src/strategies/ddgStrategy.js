@@ -1,19 +1,19 @@
 import { fallbackScrape } from "../scraper/fallbackScraper.js";
 
 export const ddgStrategy = {
-  name: "duckduckgo",
+    name: "duckduckgo",
 
-  async execute(query) {
-    const results = await fallbackScrape(query);
+    async execute(query) {
+        const results = await fallbackScrape(query);
 
-    if (!results || results.length === 0) {
-      return { success: false };
+        if (!results || results.length === 0) {
+            return { success: false };
+        }
+
+        return {
+            success: true,
+            source: "duckduckgo",
+            data: results
+        };
     }
-
-    return {
-      success: true,
-      source: "duckduckgo",
-      data: results
-    };
-  }
 };
