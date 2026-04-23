@@ -3,12 +3,14 @@ import { isCaptcha } from "./detector.js";
 
 export async function scrapeGoogle(query) {
   const browser = await chromium.launch({
-    headless: true
+    headless: false
   });
 
-  const page = await browser.newPage({
-    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+  const context = await browser.newContext({
+    userAgent: getRandomUserAgent()
   });
+
+  const page = await context.newPage();
 
   try {
     await page.goto(`https://www.google.com/search?q=${encodeURIComponent(query)}`, {
